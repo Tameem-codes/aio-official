@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1371,6 +1370,12 @@
       footerText: "An independent international online Mathematics and Physics Olympiad dedicated to proof, analytical depth, and intellectual honesty.",
       registrationStatus: "closed",
       registrationClosedMessage: "Registration has not opened yet. Stay connected for official announcements.",
+      autoApproveRegistration: true,
+      plateSubjects: "Mathematics & Physics",
+      plateFormat: "Online · Two Rounds",
+      plateAccess: "Instant Exam Login ID",
+      mathDescription: "Proof-based challenges, logical deduction, and creative synthesis across Algebra, Number Theory, Euclidean Geometry, and Combinatorics.",
+      physicsDescription: "Conceptual depth, theoretical derivations, and analytical reasoning across Mechanics, Electromagnetism, Thermodynamics, Waves & Optics, and Modern Physics.",
       virtualCenter: {
         url: "",
         enabled: false,
@@ -1437,24 +1442,43 @@
     ];
 
     const DEFAULT_EXAM_INFO = {
-      isDraft: true,
-      draftNotice: "Proposed Regulations (Draft): Durations, problem counts, division cutoffs, and award thresholds below are proposed for the inaugural edition and remain subject to final Academic Committee approval.",
-      r1Duration: "150 minutes",
+      isDraft: false,
+      draftNotice: "",
+      subtitle: "Competition structure, divisions, question styles, policies, and official recognition tiers.",
+      r1Title: "International Qualification Round",
+      r1ShortTitle: "Qualification Round",
+      r1FormatType: "Objective (MCQ)",
+      r1Duration: "60 minutes",
       r1Marks: "100 marks",
-      r1Problems: "5 problems per selected subject",
-      r2Duration: "240 minutes",
+      r1Problems: "20 questions per selected subject",
+      r1NegativeMarking: "No negative marking",
+      showRound2: true,
+      r2Title: "International Final Round",
+      r2ShortTitle: "International Final",
+      r2FormatType: "Subjective",
+      r2Duration: "180 minutes",
       r2Marks: "100 marks",
-      r2Problems: "4 problems per selected subject",
-      juniorLabel: "Junior Division — Proposed ages 13–15",
-      seniorLabel: "Senior Division — Proposed ages 16–18"
+      r2Problems: "5 problems per selected subject",
+      r2NegativeMarking: "No negative marking",
+      juniorLabel: "Junior Division — Ages 13–15",
+      seniorLabel: "Senior Division — Ages 16–18",
+      mathStyle: "Objective / proof-based problems, logical reasoning, and derivations.",
+      physicsStyle: "Conceptual reasoning, numerical problems, derivations, and data interpretation.",
+      policies: [
+        { title: "Marking & Partial Credit", body: "Solutions are graded against structured rubrics prepared by the Academic Committee. Clear, valid progress receives proportional credit." },
+        { title: "Academic Integrity", body: "All submitted work must be independent. Unauthorised collaboration or AI/computational assistance violates the AIO Honour Code." },
+        { title: "Appeals & Moderation", body: "Borderline and top scripts undergo secondary moderation. Formal recheck procedures are communicated alongside published results." },
+        { title: "Results & Verification", body: "Official results and downloadable certificates can be checked inside the Student Dashboard or using your AIO Exam Login ID." }
+      ]
     };
 
     const DEFAULT_AWARDS = [
-      { name: "Diamond Certificate", threshold: "Proposed: Top 2–5%", isDraft: true, description: "Highest distinction awarded for exceptional originality and mastery." },
-      { name: "Platinum Certificate", threshold: "Proposed: Next 8–10%", isDraft: true, description: "Outstanding analytical precision and comprehensive proof writing." },
-      { name: "Gold Certificate", threshold: "Proposed: Next 15–20%", isDraft: true, description: "Strong command across core Olympiad syllabus domains." },
-      { name: "Honourable Mention", threshold: "Proposed: Full marks on 1+ problem", isDraft: true, description: "Recognises a complete, rigorous solution to at least one problem." },
-      { name: "Participation Certificate", threshold: "All verified completers", isDraft: false, description: "Official digital credential issued to every verified participant." }
+      { name: "Diamond Certificate", threshold: "1st Place", isDraft: false, description: "Highest distinction awarded for 1st place and exceptional mastery.", order: 1 },
+      { name: "Platinum Certificate", threshold: "2nd Place", isDraft: false, description: "Awarded for 2nd place and outstanding analytical precision.", order: 2 },
+      { name: "Gold Certificate", threshold: "3rd Place", isDraft: false, description: "Awarded for 3rd place and strong command across core Olympiad domains.", order: 3 },
+      { name: "Honorable Mention", threshold: "For Elegance", isDraft: false, description: "Recognises an especially elegant, insightful, or rigorous solution.", order: 4 },
+      { name: "Finalist Certificate", threshold: "Final Participants", isDraft: false, description: "Awarded to participants who qualify for and compete in the Final Round.", order: 5 },
+      { name: "Participation Certificate", threshold: "All Participants", isDraft: false, description: "Official digital credential issued to every verified participant.", order: 6 }
     ];
 
     const DEFAULT_SYLLABUS = [
@@ -1470,7 +1494,7 @@
     ];
 
     const DEFAULT_FAQS = [
-      { id: "def-faq-1", question: "Who is eligible to participate in AIO?", answer: "Pre-university students worldwide may participate. Proposed divisions are Junior Division (ages 13–15) and Senior Division (ages 16–18), subject to the official age reference date published when registration opens.", order: 1 },
+      { id: "def-faq-1", question: "Who is eligible to participate in AIO?", answer: "Pre-university students worldwide may participate. Divisions are Junior Division (ages 13–15) and Senior Division (ages 16–18), subject to the official age reference date published when registration opens.", order: 1 },
       { id: "def-faq-2", question: "Can I register for both Mathematics and Physics?", answer: "Yes. During our one-page registration, you can select Mathematics, Physics, or both subjects.", order: 2 },
       { id: "def-faq-3", question: "Why is Telegram, Discord, or WhatsApp required?", answer: "At least one active announcement channel (Telegram, Discord, or WhatsApp) ensures you never miss urgent schedule updates, registration confirmations, or the launch of the external Examination Virtual Center.", order: 3 },
       { id: "def-faq-4", question: "Where do examinations take place?", answer: "This website handles official information, study resources, and student registration. When examinations are held, you will launch our separate external Examination Virtual Center directly from your Student Dashboard and sign in using the AIO Exam Login ID issued upon registration.", order: 4 },
@@ -1508,8 +1532,12 @@
       announcements: [],
       announcementBuckets: {},
       syllabus: structuredClone(DEFAULT_SYLLABUS),
+      syllabusBuckets: {},
       syllabusFromDb: false,
       awards: structuredClone(DEFAULT_AWARDS),
+      awardBuckets: {},
+      cmsBuckets: {},
+      faqBuckets: {},
       about: structuredClone(DEFAULT_ABOUT),
       examInfo: structuredClone(DEFAULT_EXAM_INFO),
       faqs: structuredClone(DEFAULT_FAQS),
@@ -1573,6 +1601,86 @@
         return u.host + (u.pathname && u.pathname !== "/" ? u.pathname : "");
       } catch {
         return url;
+      }
+    }
+
+    function fmtUnit(val, unit) {
+      const s = String(val ?? "").trim();
+      if (!s) return "";
+      return /^\d+(\.\d+)?$/.test(s) ? `${s} ${unit}` : s;
+    }
+
+    function normalizeLoginId(val) {
+      return String(val ?? "").trim().toUpperCase();
+    }
+
+    function getDownloadUrl(raw) {
+      const clean = safeUrl(raw);
+      if (!clean) return "";
+      try {
+        const u = new URL(clean);
+        const host = u.hostname.toLowerCase();
+        if (host.includes("drive.google.com")) {
+          const m = u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+          const fileId = m ? m[1] : u.searchParams.get("id");
+          if (fileId) return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+        }
+        if (host.includes("dropbox.com")) {
+          u.searchParams.set("dl", "1");
+          return u.toString();
+        }
+      } catch {
+        return clean;
+      }
+      return clean;
+    }
+
+    function normalizeExamInfo(base, raw, isV2) {
+      if (!raw || typeof raw !== "object") return base;
+      const next = { ...base, ...raw };
+      next.isDraft = isV2 ? raw.isDraft === true : raw.showDraftBanner === true;
+      next.showRound2 = raw.showRound2 !== false;
+      if (raw.r1Duration !== undefined) next.r1Duration = fmtUnit(raw.r1Duration, "minutes");
+      if (raw.r1Marks !== undefined) next.r1Marks = fmtUnit(raw.r1Marks, "marks");
+      if (raw.r2Duration !== undefined) next.r2Duration = fmtUnit(raw.r2Duration, "minutes");
+      if (raw.r2Marks !== undefined) next.r2Marks = fmtUnit(raw.r2Marks, "marks");
+      return next;
+    }
+
+    function normalizeAwardItem(a, isV2, idx = 0) {
+      return {
+        name: String(a.name || a.title || "Award").trim(),
+        threshold: String(a.threshold || a.rank || a.criteria || "").trim(),
+        description: String(a.description || a.desc || "").trim(),
+        isDraft: isV2 ? a.isDraft === true : a.showDraft === true,
+        order: Number(a.order ?? idx + 1)
+      };
+    }
+
+    async function lookupByIdentifier(colName, rawId, fields) {
+      const needle = normalizeLoginId(rawId);
+      const rawTrim = String(rawId || "").trim();
+      const map = new Map();
+      if (!db || !needle) return [];
+      try {
+        const snap = await getDocs(collection(db, colName));
+        snap.docs.forEach(d => {
+          const data = { id: d.id, ...d.data() };
+          const hit = normalizeLoginId(d.id) === needle || fields.some(f => normalizeLoginId(data[f]) === needle);
+          if (hit) map.set(d.id, data);
+        });
+        return [...map.values()];
+      } catch {
+        const candidates = [...new Set([needle, rawTrim])];
+        await Promise.all(
+          fields.flatMap(f => candidates.map(async (val) => {
+            try {
+              const qSnap = await getDocs(query(collection(db, colName), where(f, "==", val)));
+              qSnap.docs.forEach(d => map.set(d.id, { id: d.id, ...d.data() }));
+            } catch { /* skip */ }
+          }))
+        );
+        return [...map.values()];
       }
     }
 
@@ -1779,10 +1887,10 @@
       // Prioritize generic first, specific docs override
       const priority = (id) => {
         const k = String(id).toLowerCase();
+        if (k === "platform" || k === "settings") return 2;
         if (k === "global") return 3;
-        if (k === "platform") return 2;
-        if (k === "settings") return 2;
-        if (k === "registration" || k === "exam" || k === "examination" || k === "virtualcenter" || k === "userpanel") return 4;
+        if (k === "site") return 4;
+        if (["registration", "exam", "examination", "virtualcenter", "userpanel", "cms"].includes(k)) return 5;
         return 1;
       };
       allDocs.sort((a, b) => priority(a._id) - priority(b._id));
@@ -1804,6 +1912,12 @@
         if (d.contactEmail || d.officialEmail) merged.contactEmail = d.contactEmail || d.officialEmail;
         if (d.footerText) merged.footerText = d.footerText;
         if (d.registrationClosedMessage) merged.registrationClosedMessage = d.registrationClosedMessage;
+        if (typeof d.autoApproveRegistration === "boolean") merged.autoApproveRegistration = d.autoApproveRegistration;
+        if (d.plateSubjects) merged.plateSubjects = d.plateSubjects;
+        if (d.plateFormat) merged.plateFormat = d.plateFormat;
+        if (d.plateAccess) merged.plateAccess = d.plateAccess;
+        if (d.mathDescription) merged.mathDescription = d.mathDescription;
+        if (d.physicsDescription) merged.physicsDescription = d.physicsDescription;
 
         if (typeof d.maintenanceMode === "boolean") merged.maintenanceMode = d.maintenanceMode;
         if (d.maintenanceMessage) merged.maintenanceMessage = d.maintenanceMessage;
@@ -1844,8 +1958,6 @@
           vcStatus = d.virtualExamStatus || d.virtualCenter?.statusText;
         }
 
-        // Handle CMS nested inside settings/cms
-        if (d._id === "cms") applyCmsDoc(d);
       }
 
       if (detectedRegStatus) merged.registrationStatus = detectedRegStatus;
@@ -1860,27 +1972,82 @@
       };
 
       state.settings = merged;
+      rebuildExamAndCms();
     }
 
-    function applyCmsDoc(d) {
-      if (!d || typeof d !== "object") return;
-      if (Array.isArray(d.about) && d.about.length) {
-        state.about = d.about.filter(x => x && x.visible !== false);
+    function rebuildExamAndCms() {
+      let about = structuredClone(DEFAULT_ABOUT);
+      let examInfo = structuredClone(DEFAULT_EXAM_INFO);
+      let awards = structuredClone(DEFAULT_AWARDS);
+      let legal = structuredClone(DEFAULT_LEGAL);
+      let awardsFromV2Doc = false;
+
+      const priority = (id) => {
+        const k = String(id).toLowerCase();
+        if (k === "platform" || k === "settings") return 2;
+        if (k === "global") return 3;
+        if (k === "site") return 4;
+        if (["exam", "examination", "cms"].includes(k)) return 5;
+        return 1;
+      };
+      const sortedSettings = Object.values(state.settingsBuckets).flat().sort((a, b) => priority(a._id) - priority(b._id));
+      const sources = [...Object.values(state.cmsBuckets).flat(), ...sortedSettings];
+
+      for (const d of sources) {
+        if (!d || typeof d !== "object") continue;
+        const isV2 = Number(d.cmsVersion || 0) >= 2;
+        if (Array.isArray(d.about) && d.about.length) {
+          about = d.about.filter(x => x && x.visible !== false);
+        }
+        if (d.examination && typeof d.examination === "object" && (isV2 || Number(d.examination.cmsVersion || 0) >= 2)) {
+          examInfo = normalizeExamInfo(examInfo, d.examination, true);
+        } else if (["exam", "examination"].includes(String(d._id || "").toLowerCase()) && isV2) {
+          examInfo = normalizeExamInfo(examInfo, d, true);
+        }
+        if (Array.isArray(d.awards) && d.awards.length && isV2) {
+          awards = d.awards.filter(isPublished).map((a, i) => normalizeAwardItem(a, true, i)).sort((a, b) => a.order - b.order);
+          awardsFromV2Doc = true;
+        }
+        if (d.legal && typeof d.legal === "object") {
+          legal = { ...legal, ...d.legal };
+        }
       }
-      if (d.examination && typeof d.examination === "object") {
-        state.examInfo = { ...state.examInfo, ...d.examination };
+
+      const v2AwardDocs = Object.values(state.awardBuckets).flat().filter(a => isPublished(a) && Number(a.cmsVersion || 0) >= 2);
+      if (v2AwardDocs.length && !awardsFromV2Doc) {
+        awards = v2AwardDocs.map((a, i) => normalizeAwardItem(a, true, i)).sort((a, b) => a.order - b.order);
       }
-      if (Array.isArray(d.awards) && d.awards.length) {
-        state.awards = d.awards.map(a => ({
-          name: a.name || a.title || "Award",
-          threshold: a.threshold || "",
-          isDraft: a.isDraft !== false && a.published !== true,
-          description: a.description || a.desc || ""
-        }));
+
+      state.about = about;
+      state.examInfo = examInfo;
+      state.awards = awards;
+      state.legal = legal;
+    }
+
+    function rebuildSyllabus() {
+      const pubSyl = Object.values(state.syllabusBuckets).flat().filter(isPublished);
+      if (!pubSyl.length) { state.syllabus = structuredClone(DEFAULT_SYLLABUS); state.syllabusFromDb = false; return; }
+      const map = new Map();
+      for (const d of pubSyl) {
+        map.set(d._id, {
+          id: d._id, subject: d.subject || "Mathematics", division: d.division || "All Divisions",
+          topic: d.topic || d.title || "Topic", subtopics: d.subtopics || "", description: d.description || "",
+          included: d.included || d.includedConcepts || "", excluded: d.excluded || d.excludedConcepts || "",
+          level: d.level || d.prepLevel || "", order: Number(d.order ?? 99)
+        });
       }
-      if (d.legal && typeof d.legal === "object") {
-        state.legal = { ...state.legal, ...d.legal };
+      state.syllabus = [...map.values()].sort((a, b) => a.order - b.order);
+      state.syllabusFromDb = true;
+    }
+
+    function rebuildFaqs() {
+      const pubFaq = Object.values(state.faqBuckets).flat().filter(isPublished);
+      if (!pubFaq.length) { state.faqs = structuredClone(DEFAULT_FAQS); return; }
+      const map = new Map();
+      for (const d of pubFaq) {
+        map.set(d._id, { id: d._id, question: d.question || "", answer: d.answer || "", order: Number(d.order ?? 99) });
       }
+      state.faqs = [...map.values()].filter(f => f.question).sort((a, b) => a.order - b.order);
     }
 
     function rebuildMaterials() {
@@ -2012,64 +2179,10 @@
       watchCollections(["studyMaterials", "study_materials", "materials", "resources"], state.materialBuckets, rebuildMaterials);
       watchCollections(["announcements", "news"], state.announcementBuckets, rebuildAnnouncements);
       watchCollections(["socialLinks", "social_links", "socials"], state.socialBuckets, rebuildSocials);
-
-      // One-shot resilient fetches for slower-changing content
-      (async () => {
-        const [sylDocs, faqDocs, awardDocs, cmsDocs] = await Promise.all([
-          fetchCollectionsOnce(["syllabus", "syllabusTopics", "topics"]),
-          fetchCollectionsOnce(["faqs", "faq"]),
-          fetchCollectionsOnce(["awards"]),
-          fetchCollectionsOnce(["cms", "siteContent", "pages", "content"])
-        ]);
-
-        const pubSyl = sylDocs.filter(isPublished);
-        if (pubSyl.length) {
-          const map = new Map();
-          for (const d of pubSyl) {
-            map.set(d._id, {
-              id: d._id,
-              subject: d.subject || "Mathematics",
-              division: d.division || "All Divisions",
-              topic: d.topic || d.title || "Topic",
-              subtopics: d.subtopics || "",
-              description: d.description || "",
-              included: d.included || d.includedConcepts || "",
-              excluded: d.excluded || d.excludedConcepts || "",
-              level: d.level || d.prepLevel || "",
-              order: Number(d.order ?? 99)
-            });
-          }
-          state.syllabus = [...map.values()].sort((a, b) => a.order - b.order);
-          state.syllabusFromDb = true;
-        }
-
-        const pubFaq = faqDocs.filter(isPublished);
-        if (pubFaq.length) {
-          const map = new Map();
-          for (const d of pubFaq) {
-            map.set(d._id, {
-              id: d._id,
-              question: d.question || "",
-              answer: d.answer || "",
-              order: Number(d.order ?? 99)
-            });
-          }
-          state.faqs = [...map.values()].filter(f => f.question).sort((a, b) => a.order - b.order);
-        }
-
-        const pubAwards = awardDocs.filter(isPublished);
-        if (pubAwards.length) {
-          state.awards = pubAwards.map(a => ({
-            name: a.name || a.title || "Award",
-            threshold: a.threshold || "",
-            isDraft: a.isDraft === true || String(a.status || "").toLowerCase() === "draft",
-            description: a.description || a.desc || ""
-          }));
-        }
-
-        for (const c of cmsDocs) applyCmsDoc(c);
-        renderCurrentViewPreservingFocus();
-      })();
+      watchCollections(["syllabus", "syllabusTopics", "topics"], state.syllabusBuckets, rebuildSyllabus);
+      watchCollections(["faqs", "faq"], state.faqBuckets, rebuildFaqs);
+      watchCollections(["awards"], state.awardBuckets, rebuildExamAndCms);
+      watchCollections(["cms", "siteContent", "pages", "content"], state.cmsBuckets, rebuildExamAndCms);
     }
 
     async function refreshStudyMaterials() {
@@ -2155,25 +2268,32 @@
       }
       state.registration = foundReg;
 
-      // 3. Published Personal Results (no orderBy to avoid composite index error)
+      const examId = normalizeLoginId(getUserExamId());
+      const idFields = ["aioId", "examLoginId", "loginId", "participantId"];
+
+      // 3. Published Personal Results (uid OR Exam Login ID — no composite index error)
+      const resMap = new Map();
       try {
         const rSnap = await getDocs(query(collection(db, "results"), where("uid", "==", uid)));
-        state.results = rSnap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(r => r.published === true || String(r.status || "").toLowerCase() === "published");
-      } catch {
-        state.results = [];
+        rSnap.docs.forEach(d => resMap.set(d.id, { id: d.id, ...d.data() }));
+      } catch { /* ignore */ }
+      if (examId) {
+        (await lookupByIdentifier("results", examId, idFields)).forEach(r => resMap.set(r.id, r));
       }
+      state.results = [...resMap.values()]
+        .filter(r => r.published !== false && String(r.status || "published").toLowerCase() !== "draft");
 
-      // 4. Personal Certificates
+      // 4. Personal Certificates (uid OR Exam Login ID)
+      const certMap = new Map();
       try {
         const cSnap = await getDocs(query(collection(db, "certificates"), where("uid", "==", uid)));
-        state.certificates = cSnap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(c => String(c.status || "valid").toLowerCase() !== "revoked");
-      } catch {
-        state.certificates = [];
+        cSnap.docs.forEach(d => certMap.set(d.id, { id: d.id, ...d.data() }));
+      } catch { /* ignore */ }
+      if (examId) {
+        (await lookupByIdentifier("certificates", examId, idFields)).forEach(c => certMap.set(c.id, c));
       }
+      state.certificates = [...certMap.values()]
+        .filter(c => String(c.status || "valid").toLowerCase() !== "revoked");
 
       // 5. Notifications (personal + broadcast 'all')
       const notifMap = new Map();
@@ -2359,15 +2479,15 @@
             <div class="reg-plate-meta">
               <div>
                 <div class="reg-plate-meta-label">Subjects</div>
-                <div class="reg-plate-meta-val">Mathematics &amp; Physics</div>
+                <div class="reg-plate-meta-val">${esc(s.plateSubjects)}</div>
               </div>
               <div>
                 <div class="reg-plate-meta-label">Format</div>
-                <div class="reg-plate-meta-val">Online &middot; Two Rounds</div>
+                <div class="reg-plate-meta-val">${esc(s.plateFormat)}</div>
               </div>
               <div>
                 <div class="reg-plate-meta-label">Portal Access</div>
-                <div class="reg-plate-meta-val">Instant Exam Login ID</div>
+                <div class="reg-plate-meta-val">${esc(s.plateAccess)}</div>
               </div>
             </div>
           </div>
@@ -2406,7 +2526,7 @@
               <div>
                 <div class="eyebrow" style="margin-bottom:0.2rem;">AIO Exam Login ID</div>
                 <div class="login-id-code">${esc(examId)}</div>
-                <div class="text-xs text-subtle mt-1">Use this ID with your registered email to sign in on the external Examination Virtual Center.</div>
+                <div class="text-xs text-subtle mt-1">Use this ID on the external Examination Virtual Center and to check your official results &amp; certificates.</div>
               </div>
               ${hasRealId ? `
                 <button type="button" class="btn btn-primary no-print" data-action="copy-text" data-copy="${esc(examId)}" data-label="Exam Login ID copied!">
@@ -2502,8 +2622,8 @@
             <label class="form-label">Select Division * <span class="text-xs text-subtle" id="dob-division-hint">${age !== null ? (age <= 15 ? "Recommended: Junior Division" : "Recommended: Senior Division") : ""}</span></label>
             <div class="choice-grid">
               ${[
-                { val: "Junior Division (Ages 13–15)", title: "Junior Division", sub: "Proposed ages 13–15" },
-                { val: "Senior Division (Ages 16–18)", title: "Senior Division", sub: "Proposed ages 16–18" }
+                { val: "Junior Division (Ages 13–15)", title: "Junior Division", sub: "Ages 13–15" },
+                { val: "Senior Division (Ages 16–18)", title: "Senior Division", sub: "Ages 16–18" }
               ].map(d => `
                 <button type="button" class="choice-tile ${state.regFormDivision === d.val ? "selected" : ""}" data-action="pick-division" data-val="${esc(d.val)}">
                   <span class="choice-title">${esc(d.title)} <span>${state.regFormDivision === d.val ? "&#10003;" : ""}</span></span>
@@ -2671,7 +2791,7 @@
       { path: "/study-materials", label: "Library" },
       { path: "/announcements", label: "Announcements" },
       { path: "/contact", label: "Contact" },
-      { path: "/verify", label: "Verify" }
+      { path: "/verify", label: "Results & Verify" }
     ];
 
     function renderChrome() {
@@ -2741,7 +2861,7 @@
                 <a href="#/study-materials" class="footer-link">Study Library</a>
                 <a href="#/register" class="footer-link">Registration</a>
                 <a href="#/faq" class="footer-link">FAQ</a>
-                <a href="#/verify" class="footer-link">Verify Certificate</a>
+                <a href="#/verify" class="footer-link">Results &amp; Certificates</a>
               </div>
             </div>
             <div>
@@ -2815,13 +2935,13 @@
               <article class="card card-hover reveal">
                 <div class="mono text-xs text-subtle mb-2">DISCIPLINE 01</div>
                 <h3 style="font-size:1.45rem;" class="mb-2">Mathematics</h3>
-                <p class="text-sm text-muted mb-3">Proof-based challenges, logical deduction, and creative synthesis across Algebra, Number Theory, Euclidean Geometry, and Combinatorics.</p>
+                <p class="text-sm text-muted mb-3">${esc(s.mathDescription)}</p>
                 <a href="#/syllabus" class="btn btn-secondary btn-sm">Explore Mathematics Syllabus <span class="arrow-glide">&rarr;</span></a>
               </article>
               <article class="card card-hover reveal">
                 <div class="mono text-xs text-subtle mb-2">DISCIPLINE 02</div>
                 <h3 style="font-size:1.45rem;" class="mb-2">Physics</h3>
-                <p class="text-sm text-muted mb-3">Conceptual depth, theoretical derivations, and analytical reasoning across Mechanics, Electromagnetism, Thermodynamics, Waves &amp; Optics, and Modern Physics.</p>
+                <p class="text-sm text-muted mb-3">${esc(s.physicsDescription)}</p>
                 <a href="#/syllabus" class="btn btn-secondary btn-sm">Explore Physics Syllabus <span class="arrow-glide">&rarr;</span></a>
               </article>
             </div>
@@ -2837,21 +2957,23 @@
                 <h2 class="mt-1">Examination Overview</h2>
               </div>
               <div class="flex items-center gap-2">
-                ${state.examInfo.isDraft ? `<span class="pill pill-pending">Proposed / Draft</span>` : ""}
+                ${state.examInfo.isDraft ? `<span class="pill pill-pending">Draft</span>` : ""}
                 <a href="#/examination" class="btn btn-ghost btn-sm">Full Regulations <span class="arrow-glide">&rarr;</span></a>
               </div>
             </div>
-            <div class="grid grid-3">
+            <div class="grid ${state.examInfo.showRound2 !== false ? "grid-3" : "grid-2"}">
               <div class="card reveal">
-                <div class="mono text-xs text-subtle mb-1">ROUND 01</div>
-                <h3 class="mb-1">Qualification Round</h3>
-                <p class="text-sm text-muted">${esc(state.examInfo.r1Duration)} &middot; ${esc(state.examInfo.r1Marks)} &middot; ${esc(state.examInfo.r1Problems)}</p>
+                <div class="mono text-xs text-subtle mb-1">ROUND 01${state.examInfo.r1FormatType ? " &middot; " + esc(state.examInfo.r1FormatType.toUpperCase()) : ""}</div>
+                <h3 class="mb-1">${esc(state.examInfo.r1ShortTitle || "Qualification Round")}</h3>
+                <p class="text-sm text-muted">${esc(fmtUnit(state.examInfo.r1Duration, "minutes"))} &middot; ${esc(fmtUnit(state.examInfo.r1Marks, "marks"))} &middot; ${esc(state.examInfo.r1Problems)}</p>
               </div>
-              <div class="card reveal">
-                <div class="mono text-xs text-subtle mb-1">ROUND 02</div>
-                <h3 class="mb-1">International Final</h3>
-                <p class="text-sm text-muted">${esc(state.examInfo.r2Duration)} &middot; ${esc(state.examInfo.r2Marks)} &middot; ${esc(state.examInfo.r2Problems)}</p>
-              </div>
+              ${state.examInfo.showRound2 !== false ? `
+                <div class="card reveal">
+                  <div class="mono text-xs text-subtle mb-1">ROUND 02${state.examInfo.r2FormatType ? " &middot; " + esc(state.examInfo.r2FormatType.toUpperCase()) : ""}</div>
+                  <h3 class="mb-1">${esc(state.examInfo.r2ShortTitle || "International Final")}</h3>
+                  <p class="text-sm text-muted">${esc(fmtUnit(state.examInfo.r2Duration, "minutes"))} &middot; ${esc(fmtUnit(state.examInfo.r2Marks, "marks"))} &middot; ${esc(state.examInfo.r2Problems)}</p>
+                </div>
+              ` : ""}
               <div class="card reveal">
                 <div class="mono text-xs text-subtle mb-1">VIRTUAL CENTER</div>
                 <h3 class="mb-1">External Exam Portal</h3>
@@ -3008,36 +3130,47 @@
 
     function viewExamination() {
       const ex = state.examInfo;
+      const policies = Array.isArray(ex.policies) && ex.policies.length ? ex.policies : DEFAULT_EXAM_INFO.policies;
       return `
         <section class="section-sm section-paper grid-motif-light">
           <div class="container">
             <div class="flex items-center flex-wrap gap-2 mb-2">
               <span class="eyebrow">Academic Regulations</span>
-              ${ex.isDraft ? `<span class="pill pill-pending">Proposed / Draft</span>` : `<span class="pill pill-open">Official</span>`}
+              ${ex.isDraft ? `<span class="pill pill-pending">Draft</span>` : `<span class="pill pill-open">Official</span>`}
             </div>
             <h1>Examination &amp; Awards</h1>
-            <p class="hero-subtitle mt-2">Competition structure, divisions, question styles, policies, and proposed recognition tiers.</p>
+            <p class="hero-subtitle mt-2">${esc(ex.subtitle || DEFAULT_EXAM_INFO.subtitle)}</p>
           </div>
         </section>
         <section class="section">
           <div class="container">
-            ${ex.isDraft ? `<div class="notice notice-amber mb-4"><span>${esc(ex.draftNotice)}</span></div>` : ""}
+            ${ex.isDraft && ex.draftNotice ? `<div class="notice notice-amber mb-4"><span>${esc(ex.draftNotice)}</span></div>` : ""}
 
-            <div class="grid grid-2 mb-4">
+            <div class="grid ${ex.showRound2 !== false ? "grid-2" : ""} mb-4">
               <div class="card">
-                <div class="mono text-xs text-subtle mb-1">STAGE 01</div>
-                <h3 class="mb-2" style="font-size:1.32rem;">International Qualification Round</h3>
-                <p class="text-sm"><strong>Duration:</strong> ${esc(ex.r1Duration)}</p>
-                <p class="text-sm"><strong>Total Marks:</strong> ${esc(ex.r1Marks)}</p>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="mono text-xs text-subtle">STAGE 01</span>
+                  ${ex.r1FormatType ? `<span class="pill" style="font-size:0.7rem;">${esc(ex.r1FormatType)}</span>` : ""}
+                </div>
+                <h3 class="mb-2" style="font-size:1.32rem;">${esc(ex.r1Title || "International Qualification Round")}</h3>
+                <p class="text-sm"><strong>Duration:</strong> ${esc(fmtUnit(ex.r1Duration, "minutes"))}</p>
+                <p class="text-sm"><strong>Total Marks:</strong> ${esc(fmtUnit(ex.r1Marks, "marks"))}</p>
                 <p class="text-sm"><strong>Format:</strong> ${esc(ex.r1Problems)}</p>
+                ${ex.r1NegativeMarking ? `<p class="text-xs text-subtle mt-1">${esc(ex.r1NegativeMarking)}</p>` : ""}
               </div>
-              <div class="card">
-                <div class="mono text-xs text-subtle mb-1">STAGE 02</div>
-                <h3 class="mb-2" style="font-size:1.32rem;">International Final Round</h3>
-                <p class="text-sm"><strong>Duration:</strong> ${esc(ex.r2Duration)}</p>
-                <p class="text-sm"><strong>Total Marks:</strong> ${esc(ex.r2Marks)}</p>
-                <p class="text-sm"><strong>Format:</strong> ${esc(ex.r2Problems)}</p>
-              </div>
+              ${ex.showRound2 !== false ? `
+                <div class="card">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="mono text-xs text-subtle">STAGE 02</span>
+                    ${ex.r2FormatType ? `<span class="pill" style="font-size:0.7rem;">${esc(ex.r2FormatType)}</span>` : ""}
+                  </div>
+                  <h3 class="mb-2" style="font-size:1.32rem;">${esc(ex.r2Title || "International Final Round")}</h3>
+                  <p class="text-sm"><strong>Duration:</strong> ${esc(fmtUnit(ex.r2Duration, "minutes"))}</p>
+                  <p class="text-sm"><strong>Total Marks:</strong> ${esc(fmtUnit(ex.r2Marks, "marks"))}</p>
+                  <p class="text-sm"><strong>Format:</strong> ${esc(ex.r2Problems)}</p>
+                  ${ex.r2NegativeMarking ? `<p class="text-xs text-subtle mt-1">${esc(ex.r2NegativeMarking)}</p>` : ""}
+                </div>
+              ` : ""}
             </div>
 
             <div class="grid grid-2 mb-5">
@@ -3049,8 +3182,8 @@
               </div>
               <div class="card-paper">
                 <span class="eyebrow mb-2">Question Styles</span>
-                <p class="text-sm"><strong>Mathematics:</strong> Proof-based problems, logical reasoning, derivations.</p>
-                <p class="text-sm"><strong>Physics:</strong> Conceptual reasoning, numerical problems, derivations, data interpretation.</p>
+                <p class="text-sm"><strong>Mathematics:</strong> ${esc(ex.mathStyle || DEFAULT_EXAM_INFO.mathStyle)}</p>
+                <p class="text-sm"><strong>Physics:</strong> ${esc(ex.physicsStyle || DEFAULT_EXAM_INFO.physicsStyle)}</p>
               </div>
             </div>
 
@@ -3067,14 +3200,13 @@
             <div class="table-wrap mb-5">
               <table>
                 <thead>
-                  <tr><th>Award</th><th>Status</th><th>Threshold / Criteria</th><th>Description</th></tr>
+                  <tr><th>Award</th><th>Criteria / Standing</th><th>Description</th></tr>
                 </thead>
                 <tbody>
                   ${state.awards.map(a => `
                     <tr>
-                      <td><strong>${esc(a.name)}</strong></td>
-                      <td>${a.isDraft ? `<span class="pill pill-pending">Proposed / Draft</span>` : `<span class="pill">Official</span>`}</td>
-                      <td class="mono text-xs">${esc(a.threshold || "TBA")}</td>
+                      <td><strong>${esc(a.name)}</strong>${a.isDraft ? ` <span class="pill pill-pending" style="font-size:0.68rem;">Draft</span>` : ""}</td>
+                      <td class="mono text-xs">${esc(a.threshold || "—")}</td>
                       <td class="text-sm text-muted">${esc(a.description)}</td>
                     </tr>
                   `).join("")}
@@ -3085,10 +3217,7 @@
             <span class="eyebrow">Core Policies</span>
             <h2 class="mt-1 mb-3">Integrity, Marking &amp; Appeals</h2>
             <div class="grid grid-2">
-              <div class="card"><h4 class="mb-1">Marking &amp; Partial Credit</h4><p class="text-sm text-muted">Solutions are graded against structured rubrics prepared by the Academic Committee. Clear, valid partial progress receives proportional credit.</p></div>
-              <div class="card"><h4 class="mb-1">Academic Integrity</h4><p class="text-sm text-muted">All submitted work must be independent. Unauthorised collaboration or AI/computational assistance violates the AIO Honour Code.</p></div>
-              <div class="card"><h4 class="mb-1">Appeals &amp; Moderation</h4><p class="text-sm text-muted">Borderline and top scripts undergo secondary moderation. Formal recheck procedures are communicated alongside published results.</p></div>
-              <div class="card"><h4 class="mb-1">Results &amp; Verification</h4><p class="text-sm text-muted">Official results appear inside the Student Dashboard once approved. Every issued certificate carries a unique verification code.</p></div>
+              ${policies.map(p => `<div class="card"><h4 class="mb-1">${esc(p.title)}</h4><p class="text-sm text-muted">${esc(p.body)}</p></div>`).join("")}
             </div>
           </div>
         </section>
@@ -3335,19 +3464,19 @@
       return `
         <section class="section-sm section-paper grid-motif-light">
           <div class="container">
-            <span class="eyebrow">Credential Registry</span>
-            <h1 class="mt-1">Verify Certificate</h1>
-            <p class="text-sm text-muted mt-1">Enter a unique AIO Certificate ID to confirm its authenticity.</p>
+            <span class="eyebrow">Results &amp; Credential Registry</span>
+            <h1 class="mt-1">Check Result &amp; Certificates</h1>
+            <p class="text-sm text-muted mt-1">Enter your AIO Exam Login ID (e.g. AIO-2026-XXXXX) to view your result and download earned certificates, or enter a Certificate Number to verify authenticity.</p>
           </div>
         </section>
         <section class="section">
-          <div class="container" style="max-width:560px;">
+          <div class="container" style="max-width:680px;">
             <form class="card" data-action="verify-cert">
               <div class="form-group">
-                <label class="form-label" for="verify-id">Certificate Number</label>
-                <input class="form-input mono" id="verify-id" name="certId" value="${esc(preset)}" required placeholder="e.g. AIO-CERT-2026-8412" />
+                <label class="form-label" for="verify-id">AIO Exam Login ID or Certificate Number</label>
+                <input class="form-input mono" id="verify-id" name="certId" value="${esc(preset)}" required placeholder="e.g. AIO-2026-XXXXX or AIO-CERT-2026-8412" />
               </div>
-              <button type="submit" class="btn btn-primary w-full">Verify Authenticity <span class="arrow-glide">&rarr;</span></button>
+              <button type="submit" class="btn btn-primary w-full">Search Result &amp; Certificates <span class="arrow-glide">&rarr;</span></button>
             </form>
             <div id="verify-result" class="mt-3"></div>
           </div>
@@ -3706,10 +3835,14 @@
     }
 
     function dashResults() {
+      const examId = getUserExamId();
       return `
-        <div class="mb-3">
-          <span class="eyebrow">Academic Standing</span>
-          <h2 class="mt-1">Examination Results</h2>
+        <div class="flex items-end justify-between flex-wrap gap-2 mb-3">
+          <div>
+            <span class="eyebrow">Academic Standing</span>
+            <h2 class="mt-1">Examination Results</h2>
+          </div>
+          ${examId ? `<a href="#/verify?id=${encodeURIComponent(examId)}" class="btn btn-secondary btn-sm">Public Lookup (${esc(examId)})</a>` : ""}
         </div>
         ${state.results.length ? `
           <div class="table-wrap">
@@ -3719,9 +3852,9 @@
                 ${state.results.map(r => `
                   <tr>
                     <td class="text-xs">${esc(r.edition || state.settings.currentEdition)}</td>
-                    <td><strong>${esc(r.subject || "—")}</strong></td>
+                    <td><strong>${esc(r.subject || "—")}</strong>${r.remarks ? `<div class="text-xs text-subtle mt-1">${esc(r.remarks)}</div>` : ""}</td>
                     <td class="text-xs">${esc(r.division || "—")}</td>
-                    <td class="mono">${esc(r.score ?? "—")}</td>
+                    <td class="mono">${esc(r.score ?? "—")}${r.maxScore ? ` / ${esc(r.maxScore)}` : ""}${r.percentage !== undefined && r.percentage !== "" ? ` <span class="text-xs text-subtle">(${esc(r.percentage)}%)</span>` : ""}</td>
                     <td class="mono">${esc(r.rank ?? "—")}</td>
                     <td><span class="pill pill-dark">${esc(r.award || "Verified")}</span></td>
                   </tr>
@@ -3729,7 +3862,7 @@
               </tbody>
             </table>
           </div>
-        ` : `<div class="empty-state"><h3 class="mb-1">No published results yet</h3><p class="text-sm text-muted">Your official subject-wise scores and awards will appear here once approved and published.</p></div>`}
+        ` : `<div class="empty-state"><h3 class="mb-1">No published results yet</h3><p class="text-sm text-muted">Your official scores and awards will appear here automatically once published for your Login ID.</p></div>`}
       `;
     }
 
@@ -3743,22 +3876,25 @@
           <div class="grid grid-2">
             ${state.certificates.map(c => {
               const cid = c.certificateId || c.certificateNumber || c.id;
-              const ext = safeUrl(c.externalUrl || c.url || c.certificateUrl || "");
+              const rawLink = c.downloadUrl || c.externalUrl || c.url || c.certificateUrl || c.link || "";
+              const viewUrl = safeUrl(rawLink);
+              const dlUrl = getDownloadUrl(rawLink);
               const verifyLink = `${window.location.origin}${window.location.pathname}#/verify?id=${encodeURIComponent(cid)}`;
               return `
                 <article class="card">
                   <span class="pill pill-dark mb-2">${esc(c.award || "Certificate")}</span>
                   <h3 class="mb-1">${esc(c.subject || "Olympiad Credential")}</h3>
-                  <div class="mono text-xs text-subtle mb-3">${esc(cid)}</div>
+                  <div class="mono text-xs text-subtle mb-3">${esc(cid)}${c.edition ? " · " + esc(c.edition) : ""}</div>
                   <div class="flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="copy-text" data-copy="${esc(verifyLink)}" data-label="Verification URL copied!">Copy Verify Link</button>
-                    ${ext ? `<a href="${esc(ext)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Certificate &#8599;</a>` : ""}
+                    ${dlUrl ? `<a href="${esc(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download &#8595;</a>` : ""}
+                    ${viewUrl ? `<a href="${esc(viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View &#8599;</a>` : ""}
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="copy-text" data-copy="${esc(verifyLink)}" data-label="Verification URL copied!">Copy Link</button>
                   </div>
                 </article>
               `;
             }).join("")}
           </div>
-        ` : `<div class="empty-state"><h3 class="mb-1">No certificates issued yet</h3><p class="text-sm text-muted">Verified digital certificates and shareable verification links will appear here after results publication.</p></div>`}
+        ` : `<div class="empty-state"><h3 class="mb-1">No certificates issued yet</h3><p class="text-sm text-muted">Your digital certificates and download links will appear here once issued.</p></div>`}
       `;
     }
 
@@ -3966,6 +4102,7 @@
         "/faq": viewFaq,
         "/contact": viewContact,
         "/verify": viewVerify,
+        "/results": viewVerify,
         "/register": viewRegisterPage,
         "/login": viewLogin,
         "/signup": viewSignup,
@@ -3975,6 +4112,15 @@
       const viewFn = routes[state.route] || view404;
       root.innerHTML = `<div class="${isRouteChange ? "view-enter" : ""}">${viewFn()}</div>`;
       attachRevealObserver();
+      if (state.route === "/verify" || state.route === "/results") {
+        const inp = document.getElementById("verify-id");
+        const form = document.querySelector('form[data-action="verify-cert"]');
+        if (inp && inp.value.trim() && form && !form.dataset.autoRan) {
+          form.dataset.autoRan = "1";
+          if (form.requestSubmit) form.requestSubmit();
+          else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        }
+      }
       if (isRouteChange) {
         flashRouteProgress();
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -4319,6 +4465,7 @@
           const guardianName = String(fd.get("guardianName") || "").trim();
           const guardianConsent = fd.get("guardianConsent") === "on";
 
+          const initialStatus = state.settings.autoApproveRegistration === false ? "pending" : "approved";
           const regPayload = {
             uid: state.user.uid,
             aioId,
@@ -4337,7 +4484,7 @@
             guardianConsent,
             rulesAccepted: true,
             privacyAccepted: true,
-            status: "pending",
+            status: initialStatus,
             edition: state.settings.currentEdition,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
@@ -4359,7 +4506,7 @@
             whatsapp,
             division,
             subjects,
-            registrationStatus: "pending",
+            registrationStatus: initialStatus,
             updatedAt: serverTimestamp()
           };
           state.profile = { ...(state.profile || {}), ...userSync };
@@ -4371,7 +4518,7 @@
           // Celebratory Confirmation Modal with Instant Exam Login ID
           openModal("Registration Confirmed", `
             <div class="flex flex-col gap-3">
-              <div class="pill pill-open" style="align-self:flex-start;"><span class="status-dot live"></span>Application Submitted</div>
+              <div class="pill pill-open" style="align-self:flex-start;"><span class="status-dot live"></span>${initialStatus === "approved" ? "Registration Approved" : "Application Submitted"}</div>
               <p class="text-sm text-muted">Your registration for <strong>${esc(state.settings.currentEdition)}</strong> has been recorded. Save your unique Exam Login ID below:</p>
               <div class="login-id-box">
                 <div>
@@ -4380,7 +4527,7 @@
                 </div>
                 <button type="button" class="btn btn-primary btn-sm" data-action="copy-text" data-copy="${esc(aioId)}" data-label="Exam Login ID copied!">Copy Exam Login ID</button>
               </div>
-              <p class="text-xs text-subtle">Save this Login ID &mdash; you will use it to sign in on the separate <strong>AIO Examination Virtual Center</strong> website when examinations are held.</p>
+              <p class="text-xs text-subtle">Save this Login ID &mdash; you will use it both on the separate <strong>AIO Examination Virtual Center</strong> website and on <strong>Results &amp; Verify</strong> to check your result and download certificates.</p>
               ${renderQuickJoinChips()}
               <button type="button" class="btn btn-primary w-full mt-1" data-action="close-modal">View My Registration Pass</button>
             </div>
@@ -4442,29 +4589,72 @@
         const rawId = String(fd.get("certId") || "").trim();
         const out = document.getElementById("verify-result");
         if (!db || !out) return;
-        out.innerHTML = `<div class="notice">Checking registry&hellip;</div>`;
+        out.innerHTML = `<div class="notice">Searching official records&hellip;</div>`;
         try {
-          const snap = await getDocs(collection(db, "certificates"));
-          const needle = rawId.toLowerCase();
-          const match = snap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .find(c =>
-              String(c.certificateId || "").toLowerCase() === needle ||
-              String(c.certificateNumber || "").toLowerCase() === needle ||
-              c.id.toLowerCase() === needle
-            );
-          if (match && String(match.status || "valid").toLowerCase() !== "revoked") {
-            out.innerHTML = `
-              <div class="card" style="border-color:var(--emerald-dot);">
-                <span class="pill pill-open mb-2"><span class="status-dot live"></span>Verified Authentic</span>
-                <h3 class="mb-1">${esc(match.recipientName || match.fullName || "Verified Recipient")}</h3>
-                <p class="text-sm text-muted mb-2">${esc(match.award || "Certificate")} &middot; ${esc(match.subject || "AIO")}</p>
-                <div class="mono text-xs text-subtle">ID: ${esc(match.certificateId || match.certificateNumber || match.id)} ${match.issueDate ? "· Issued " + esc(fmtDate(match.issueDate)) : ""}</div>
+          const [resMatches, certMatches] = await Promise.all([
+            lookupByIdentifier("results", rawId, ["aioId", "examLoginId", "loginId", "participantId"]),
+            lookupByIdentifier("certificates", rawId, ["aioId", "examLoginId", "loginId", "participantId", "certificateId", "certificateNumber"])
+          ]);
+          const results = resMatches.filter(r => r.published !== false && String(r.status || "published").toLowerCase() !== "draft");
+          const certs = certMatches.filter(c => String(c.status || "valid").toLowerCase() !== "revoked");
+
+          if (!results.length && !certs.length) {
+            out.innerHTML = `<div class="notice notice-crimson"><span>No published result or valid certificate found for <strong class="mono">${esc(rawId)}</strong>.</span></div>`;
+            return;
+          }
+
+          let html = "";
+          if (results.length) {
+            const studentName = results[0].studentName || results[0].fullName || results[0].recipientName || "";
+            html += `
+              <div class="card mb-3">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                  <span class="pill pill-open"><span class="status-dot live"></span>Official Result</span>
+                  <span class="mono text-xs text-subtle">${esc(normalizeLoginId(rawId))}</span>
+                </div>
+                ${studentName ? `<h3 class="mb-2">${esc(studentName)}</h3>` : ""}
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Subject</th><th>Division</th><th>Score</th><th>Rank</th><th>Award</th></tr></thead>
+                    <tbody>
+                      ${results.map(r => `
+                        <tr>
+                          <td><strong>${esc(r.subject || "—")}</strong>${r.edition ? `<div class="text-xs text-subtle">${esc(r.edition)}</div>` : ""}${r.remarks ? `<div class="text-xs text-muted mt-1">${esc(r.remarks)}</div>` : ""}</td>
+                          <td class="text-xs">${esc(r.division || "—")}</td>
+                          <td class="mono">${esc(r.score ?? "—")}${r.maxScore ? ` / ${esc(r.maxScore)}` : ""}${r.percentage !== undefined && r.percentage !== "" ? ` (${esc(r.percentage)}%)` : ""}</td>
+                          <td class="mono">${esc(r.rank ?? "—")}</td>
+                          <td><span class="pill pill-dark">${esc(r.award || "Verified")}</span></td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             `;
-          } else {
-            out.innerHTML = `<div class="notice notice-crimson"><span>No valid certificate found matching <strong class="mono">${esc(rawId)}</strong>.</span></div>`;
           }
+
+          if (certs.length) {
+            html += `<div class="flex flex-col gap-2">` + certs.map(c => {
+              const cid = c.certificateId || c.certificateNumber || c.id;
+              const rawLink = c.downloadUrl || c.externalUrl || c.url || c.certificateUrl || c.link || "";
+              const viewUrl = safeUrl(rawLink);
+              const dlUrl = getDownloadUrl(rawLink);
+              return `
+                <div class="card" style="border-color:var(--emerald-dot);">
+                  <span class="pill pill-open mb-2"><span class="status-dot live"></span>Verified Certificate</span>
+                  <h3 class="mb-1">${esc(c.recipientName || c.fullName || c.studentName || "Verified Recipient")}</h3>
+                  <p class="text-sm text-muted mb-2"><strong>${esc(c.award || "Certificate")}</strong> &middot; ${esc(c.subject || "AIO")}${c.edition ? " &middot; " + esc(c.edition) : ""}</p>
+                  <div class="mono text-xs text-subtle mb-3">ID: ${esc(cid)}${c.aioId ? " · Login ID: " + esc(c.aioId) : ""}${c.issueDate ? " · Issued " + esc(fmtDate(c.issueDate)) : ""}</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${dlUrl ? `<a href="${esc(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Certificate &#8595;</a>` : ""}
+                    ${viewUrl ? `<a href="${esc(viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Certificate &#8599;</a>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("") + `</div>`;
+          }
+
+          out.innerHTML = html;
         } catch (err) {
           out.innerHTML = `<div class="notice notice-crimson"><span>Unable to query registry (${esc(err?.code || "error")}).</span></div>`;
         }
@@ -4519,4 +4709,3 @@
   </script>
 </body>
 </html>
-```
